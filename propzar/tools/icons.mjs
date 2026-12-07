@@ -1,0 +1,32 @@
+// One hand: 24 grid, 1.4 stroke, round caps. No icon libraries.
+const P = d => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>';
+export const ICONS = {
+  flats: P('<path d="M6 21V5.5L12 3l6 2.5V21"/><path d="M3.5 21h17"/><path d="M9 8h1.5M13.5 8H15M9 11.5h1.5M13.5 11.5H15M9 15h1.5M13.5 15H15"/><path d="M11 21v-3h2v3"/>'),
+  floors: P('<path d="M4 20.5h16"/><path d="M5 20.5V8.5h14v12"/><path d="M5 12.5h14M5 16.5h14"/><path d="M3.5 8.5 12 4l8.5 4.5"/><path d="M8 10.5h2M14 10.5h2M8 14.5h2M14 14.5h2"/>'),
+  plots: P('<path d="M4.5 6.5 12 3.5l7.5 3v11l-7.5 3-7.5-3z" stroke-dasharray="2.2 2.2"/><circle cx="4.5" cy="6.5" r="1.3"/><circle cx="19.5" cy="6.5" r="1.3"/><circle cx="19.5" cy="17.5" r="1.3"/><circle cx="4.5" cy="17.5" r="1.3"/><path d="M12 9.5v5M9.5 12h5"/>'),
+  villas: P('<path d="M3.5 11 12 4.5l8.5 6.5"/><path d="M5.5 9.5V20h13V9.5"/><path d="M16 6.5V4h2v4"/><path d="M10 20v-5h4v5"/><path d="M3 20h18"/><path d="M8 12.5h2"/>'),
+  shops: P('<path d="M4 9.5V20h16V9.5"/><path d="M3 9.5 4.5 4h15L21 9.5c0 1.2-1 2-2.2 2s-2.2-.8-2.2-2c0 1.2-1 2-2.3 2S12 10.7 12 9.5c0 1.2-1 2-2.3 2S7.4 10.7 7.4 9.5c0 1.2-1 2-2.2 2S3 10.7 3 9.5z"/><path d="M9.5 20v-5h5v5"/>'),
+  sco: P('<path d="M5 20V4h14v16"/><path d="M3.5 20h17"/><path d="M5 13h14"/><path d="M8.5 7h2M13.5 7h2M8.5 10h2M13.5 10h2"/><path d="M8 20v-4h3.5v4M14 16h2.5"/>'),
+  farms: P('<path d="M3 20.5c3-1.6 6-2.4 9-2.4s6 .8 9 2.4"/><path d="M4.5 16.5c2.4-1 4.9-1.5 7.5-1.5"/><path d="M17 15.5V9"/><circle cx="17" cy="7" r="3.2"/><path d="M5 12.5 9 9.5l4 3"/><path d="M6.5 11.3V15M11.5 11.3V14.6"/>'),
+  land: P('<path d="M3 17c2.5-2 5-2.6 7.5-1.8S15.6 17 18 15.8c1.2-.6 2.2-1.4 3-2.3"/><path d="M3 13c2.2-1.6 4.4-2 6.6-1.3"/><path d="M14 13V4l5 2.2-5 2.2"/><path d="M3 20.5h18" stroke-dasharray="1.8 2.4"/>'),
+  phone: P('<path d="M6.5 3.5 9 3.8l1.4 4-1.9 1.5a11 11 0 0 0 6.2 6.2l1.5-1.9 4 1.4.3 2.5c-.3 1.6-1.7 2.6-3.3 2.4C10.3 19.2 4.8 13.7 4.1 6.8 3.9 5.2 4.9 3.8 6.5 3.5z"/>'),
+  chat: P('<path d="M20.5 11.5a8.3 8.3 0 0 1-12.2 7.3L3.5 20l1.3-4.4A8.3 8.3 0 1 1 20.5 11.5z"/><path d="M8.8 10.3c.4 2 2.4 4 4.4 4.4l1.3-1.3 1.8.8-.3 1.4c-3.4.4-7.3-3.5-6.9-6.9l1.4-.3.8 1.8z"/>'),
+  mail: P('<rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="m4 7 8 6 8-6"/>'),
+  arrow: P('<path d="M4 12h15"/><path d="M13.5 6.5 19 12l-5.5 5.5"/>'),
+  arrowL: P('<path d="M20 12H5"/><path d="M10.5 6.5 5 12l5.5 5.5"/>'),
+  arrowUR: P('<path d="M6.5 17.5 17 7"/><path d="M8.5 6.5H17.5v9"/>'),
+  chevron: P('<path d="m6 9.5 6 6 6-6"/>'),
+  search: P('<circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/><path d="M8 8.2a3.2 3.2 0 0 1 2.5-1.2"/>'),
+  menu: P('<path d="M4 8h16M4 16h11"/>'),
+  close: P('<path d="M6 6l12 12M18 6 6 18"/>'),
+  pin: P('<path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/>'),
+  loan: P('<path d="M3.5 10.5 12 4l8.5 6.5"/><path d="M5.5 9v11h13V9"/><path d="M14.5 11.2c-.4-.6-1.3-1-2.5-1-1.4 0-2.3.7-2.3 1.6 0 2.2 5 1.2 5 3.5 0 .9-1 1.7-2.5 1.7-1.3 0-2.3-.5-2.7-1.2M12 9v1.2M12 17v1.1"/>'),
+  legal: P('<path d="M12 3.5v17"/><path d="M5 7h14"/><path d="M7.5 7 4.5 13.5a3 3 0 0 0 6 0z"/><path d="M16.5 7l-3 6.5a3 3 0 0 0 6 0z"/><path d="M8.5 20.5h7"/>'),
+  inventory: P('<rect x="4" y="4" width="7" height="7" rx="1.2"/><rect x="13" y="4" width="7" height="7" rx="1.2"/><rect x="4" y="13" width="7" height="7" rx="1.2"/><path d="M16.5 13.5v6M13.5 16.5h6"/>'),
+  visit: P('<path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><path d="M9.5 10.2 11.3 12l3.4-3.6"/>'),
+  after: P('<path d="M4 13a8 8 0 1 0 2.3-5.7"/><path d="M4 4v4h4"/><path d="M12 8v4.5l3 1.8"/>'),
+  key: P('<circle cx="8" cy="12" r="4"/><path d="M12 12h8.5"/><path d="M17.5 12v3M20.5 12v2"/><circle cx="8" cy="12" r="1.2"/>'),
+  check: P('<path d="m5 12.5 4.5 4.5L19 7.5"/>'),
+  plus: P('<path d="M12 5v14M5 12h14"/>'),
+  emptyPlot: P('<path d="M4.5 7 12 4l7.5 3v10L12 20l-7.5-3z" stroke-dasharray="2 2.2"/><circle cx="4.5" cy="7" r="1.1"/><circle cx="19.5" cy="7" r="1.1"/><circle cx="19.5" cy="17" r="1.1"/><circle cx="4.5" cy="17" r="1.1"/><path d="M10 11.5h.01M14 11.5h.01M10 15c1.2-.8 2.8-.8 4 0"/>')
+};

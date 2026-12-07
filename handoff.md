@@ -8,13 +8,14 @@ folder "EEGNITE_Case_Study_Screenshots_All_Projects"
 `npm run dev`, commit locally on a branch, and **never push** (a push to `main` deploys the live site).
 
 ## State right now
-- Branch: `main` at `3384ae3`. **Nothing is built or committed yet.**
-- Done: all 32 screenshots are converted to WebP (untracked, in the working tree):
+- Branch: `case-studies-redesign` (on origin). Commit `c8155b1` holds the screenshots and this file. **Nothing is
+  built yet.**
+- Done: all 32 screenshots are converted to WebP and committed:
   `public/images/case-studies/<project>/<report>.webp`, with folders `deepmark`, `chessbazaar`, `petyu`, `eshaarya`,
   `ps-co`, `setav` and `src-farms`. Sizes are in `temp_scratch/case-shot-sizes.json`. The conversion script
   `temp_scratch/convert-case-shots.mjs` points at this session's tool-result files, so it won't re-run elsewhere,
   and doesn't need to.
-- Still open: the questions for the SEO team (below). The user is asking them.
+- SEO team answered questions 1, 2 and 5 (below); the rest are still open.
 
 ## Where things are today
 - There is **no `/case-studies` route**. The only case study is `src/components/Results.tsx`, with one old
@@ -65,6 +66,12 @@ images.
   seranking-keyword-positions, seranking-ai-overview-dec, seranking-ai-overview-jul-dec
 
 ## Questions sent to the SEO team (default in brackets if there's no answer)
+
+**Answers (7 Dec 2026):**
+- Q1: global URL, `https://www.eegnite.com/case-studies/` (not `/services/seo/case-studies/`).
+- Q2: yes, the homepage Results section is replaced by case studies. Kolkata and the other regional pages get them too.
+- Q5: yes, delete the Snow Removal System study for now.
+
 1. Where do the pages live? Confirm `/case-studies/` with `/case-studies/<client>-seo/` per study, not
    `/services/seo/case-studies/`. [`/case-studies/<client>-seo/`, which matches the doc's URL]
 2. Where are they shown and linked from: homepage Results section, `/services/seo/`, the Kolkata/Bahrain/Qatar pages

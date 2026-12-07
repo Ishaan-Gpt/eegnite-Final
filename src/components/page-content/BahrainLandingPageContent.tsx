@@ -263,6 +263,7 @@ export default function BahrainLandingPageContent() {
             
             <Results 
                 title={resultsTitle}
+                studies={["deepmark-seo"]}
             />
             
             <ServiceTimeline

@@ -1,4 +1,5 @@
 import { MetadataRoute } from 'next'
+import { caseStudies } from '@/data/case-studies.data'
 
 // Required for static export
 export const dynamic = 'force-static';
@@ -172,6 +173,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
             changeFrequency: 'monthly',
             priority: 0.8,
         },
+        {
+            url: `${baseUrl}/case-studies/`,
+            lastModified: new Date(),
+            changeFrequency: 'monthly',
+            priority: 0.8,
+        },
+        ...caseStudies.map((study) => ({
+            url: `${baseUrl}/case-studies/${study.slug}/`,
+            lastModified: new Date(),
+            changeFrequency: 'monthly',
+            priority: 0.7,
+        })),
         {
             url: `${baseUrl}/testimonials/`,
             lastModified: new Date(),

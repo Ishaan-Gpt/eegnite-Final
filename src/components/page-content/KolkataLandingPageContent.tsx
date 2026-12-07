@@ -258,6 +258,7 @@ export default function KolkataLandingPageContent() {
             
             <Results 
                 title={resultsTitle}
+                studies={["src-farms-seo", "ps-co-seo"]}
             />
             
             <ServiceTimeline

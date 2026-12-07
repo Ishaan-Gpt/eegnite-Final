@@ -11,6 +11,7 @@ const mainPages = [
     { title: "Home", href: "/", description: "Performance-first digital marketing agency homepage." },
     { title: "Services Overview", href: "/services/", description: "Explore all ROI-focused digital marketing and growth services." },
     { title: "Industries Overview", href: "/industries/", description: "Tailored digital strategies across specialized industry verticals." },
+    { title: "Case Studies", href: "/case-studies/", description: "SEO and growth case studies with the results behind each strategy." },
     { title: "Testimonials & Reviews", href: "/testimonials/", description: "Client success stories and partner reviews." },
     { title: "Contact Us", href: "/contact/", description: "Get in touch with the EEGNITE team for custom growth strategies." },
     { title: "Privacy Policy", href: "/privacy/", description: "Data privacy practices and confidentiality commitments." },

@@ -7,15 +7,15 @@ folder "EEGNITE_Case_Study_Screenshots_All_Projects"
 (https://drive.google.com/drive/u/0/folders/1CwGbLtvmxJswNHSys-ttK_8shLXWesDP). Check at 375, 1024, 1280 and 1440px on
 `npm run dev`, commit locally on a branch, and **never push** (a push to `main` deploys the live site).
 
-## State right now
-- Branch: `case-studies-redesign` (on origin). Commit `c8155b1` holds the screenshots and this file. **Nothing is
-  built yet.**
-- Done: all 32 screenshots are converted to WebP and committed:
-  `public/images/case-studies/<project>/<report>.webp`, with folders `deepmark`, `chessbazaar`, `petyu`, `eshaarya`,
-  `ps-co`, `setav` and `src-farms`. Sizes are in `temp_scratch/case-shot-sizes.json`. The conversion script
-  `temp_scratch/convert-case-shots.mjs` points at this session's tool-result files, so it won't re-run elsewhere,
-  and doesn't need to.
-- SEO team answered questions 1, 2 and 5 (below); the rest are still open.
+## State right now (7 Dec 2026, evening)
+- **Built and committed locally** on `case-studies-redesign` (not pushed), using the defaults below for every
+  question the SEO team hasn't answered, and site black plus orange tints for colours.
+- `/case-studies/` listing (featured card + 3 + 3) and seven study pages `/case-studies/<client>-seo/`, in
+  `src/app/case-studies/`. Copy in `src/data/case-studies.data.ts` (verbatim from the doc), layout in
+  `src/components/case-studies/` and `src/components/page-content/CaseStudy*PageContent.tsx`.
+- `Results.tsx` now shows case-study cards: homepage the 3 newest, Kolkata SRC Farms + P&S Co., Bahrain and Qatar
+  Deepmark. Snow Removal removed. Sitemap, HTML sitemap and footer link to `/case-studies/`.
+- **Still open before going live:** Q7, client consent to be named and have dashboards shown.
 
 ## Where things are today
 - There is **no `/case-studies` route**. The only case study is `src/components/Results.tsx`, with one old

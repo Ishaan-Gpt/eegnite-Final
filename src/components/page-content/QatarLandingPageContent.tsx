@@ -255,6 +255,7 @@ export default function QatarLandingPageContent() {
             
             <Results 
                 title={resultsTitle}
+                studies={["deepmark-seo"]}
             />
             
             <ServiceTimeline

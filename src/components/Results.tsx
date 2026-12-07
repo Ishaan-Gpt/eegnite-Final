@@ -1,31 +1,24 @@
 "use client";
 import { useRef } from "react";
+import Link from "next/link";
 import { motion, useInView, useScroll, useTransform } from "framer-motion";
-import { FileText, DollarSign, Target, ShoppingCart, Eye, Search, TrendingUp, MapPin } from "lucide-react";
+import CaseStudyCard from "@/components/case-studies/CaseStudyCard";
+import { caseStudies } from "@/data/case-studies.data";
 
-const caseStudies = [
-    {
-        id: 3,
-        type: "SEO",
-        company: "Snow Removal System",
-        location: "Norway & Austria",
-        sector: "Industrial Equipment",
-        metrics: [
-            { icon: Search, label: "Keywords Ranked", value: "36+" },
-            { icon: TrendingUp, label: "Position", value: "Rank 1" }
-        ],
-        description: "Ranked the website for more than 36 keywords on Rank 1",
-        image: "/images/graphics/result-seo.webp",
-        color: "#FFB080"
-    }
-];
+// The Results section shows three case-study cards linking to /case-studies/<slug>/.
+// (The old single "Snow Removal System" entry was removed on 7 Dec 2026.)
 
 interface ResultsProps {
     title?: React.ReactNode;
     subtitle?: string;
+    /** Case-study slugs to show, in order. Defaults to the three newest. */
+    studies?: string[];
 }
 
-export default function Results({ title, subtitle }: ResultsProps = {}) {
+export default function Results({ title, subtitle, studies }: ResultsProps = {}) {
+    const shown = studies
+        ? studies.map((slug) => caseStudies.find((s) => s.slug === slug)).filter((s): s is (typeof caseStudies)[number] => !!s)
+        : caseStudies.slice(0, 3);
     const containerRef = useRef<HTMLDivElement>(null);
     const isInView = useInView(containerRef, { once: true, margin: "-15%" });
     const { scrollYProgress } = useScroll({
@@ -73,89 +66,43 @@ export default function Results({ title, subtitle }: ResultsProps = {}) {
                     </motion.p>
                 </motion.div>
 
-                {/* Case Studies Grid */}
-                <div className="flex flex-col gap-12 md:gap-20">
-                    {caseStudies.map((study, i) => (
-                        <motion.div
-                            key={study.id}
-                            initial={{ opacity: 0, y: 60 }}
-                            animate={isInView ? { opacity: 1, y: 0 } : {}}
-                            transition={{ duration: 0.8, delay: 0.2 + i * 0.15 }}
-                            className={`flex flex-col ${i % 2 === 1 ? 'lg:flex-row-reverse' : 'lg:flex-row'} gap-6 md:gap-10 lg:gap-16 items-center`}
-                        >
-                            {/* Image */}
+                {/* Case study cards: one wide card, two side by side, or three in a row */}
+                {shown.length === 1 ? (
+                    <motion.div
+                        initial={{ opacity: 0, y: 40 }}
+                        animate={isInView ? { opacity: 1, y: 0 } : {}}
+                        transition={{ duration: 0.7, delay: 0.2 }}
+                        className="max-w-6xl mx-auto"
+                    >
+                        <CaseStudyCard study={shown[0]} featured headingLevel="h3" />
+                    </motion.div>
+                ) : (
+                    <div className={`grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8 ${shown.length === 2 ? "max-w-6xl mx-auto" : "lg:grid-cols-3"}`}>
+                        {shown.map((study, i) => (
                             <motion.div
-                                whileHover={{ scale: 1.02 }}
-                                className="relative w-full lg:w-1/2 aspect-[4/3] rounded-2xl md:rounded-3xl overflow-hidden group"
+                                key={study.slug}
+                                initial={{ opacity: 0, y: 40 }}
+                                animate={isInView ? { opacity: 1, y: 0 } : {}}
+                                transition={{ duration: 0.7, delay: 0.2 + i * 0.12 }}
+                                // Tablets show two columns, so a third card waits for the desktop grid (no orphan).
+                                className={`h-full ${i === 2 ? "md:hidden lg:block" : ""}`}
                             >
-                                <img
-                                    src={study.image}
-                                    alt={study.company}
-                                    loading="lazy"
-                                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
-                                />
-                                <div
-                                    className="absolute inset-0 opacity-20"
-                                    style={{ background: `linear-gradient(135deg, ${study.color} 0%, transparent 100%)` }}
-                                />
-                                {/* Report Type Badge */}
-                                <div className="absolute top-3 left-3 md:top-6 md:left-6 flex items-center gap-2 bg-white/95 backdrop-blur-sm px-3 py-1.5 md:px-4 md:py-2 rounded-full">
-                                    <FileText size={14} className="text-[#FF6105] md:w-4 md:h-4" />
-                                    <span className="text-xs md:text-sm font-semibold text-black">Report: {study.type}</span>
-                                </div>
+                                <CaseStudyCard study={study} headingLevel="h3" />
                             </motion.div>
+                        ))}
+                    </div>
+                )}
 
-                            {/* Content */}
-                            <div className="w-full lg:w-1/2 space-y-4 md:space-y-6">
-                                {/* Company Info */}
-                                <div>
-                                    <h3 className="text-xl md:text-2xl lg:text-3xl font-bold text-black mb-2 md:mb-3">
-                                        {study.company}
-                                    </h3>
-                                    <div className="flex flex-wrap gap-3 md:gap-4 text-xs md:text-sm text-black/60">
-                                        <span className="flex items-center gap-1">
-                                            <MapPin size={12} className="text-[#FF6105] md:w-3.5 md:h-3.5" />
-                                            {study.location}
-                                        </span>
-                                        <span className="flex items-center gap-1">
-                                            <span className="w-1 h-1 md:w-1.5 md:h-1.5 rounded-full bg-[#FF6105]" />
-                                            Sector: {study.sector}
-                                        </span>
-                                    </div>
-                                </div>
-
-                                {/* Description if present */}
-                                {study.description && (
-                                    <p className="text-sm md:text-base text-black/60 leading-relaxed">
-                                        {study.description}
-                                    </p>
-                                )}
-
-                                {/* Metrics */}
-                                <div className="grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-4">
-                                    {study.metrics.map((metric, j) => (
-                                        <motion.div
-                                            key={metric.label}
-                                            initial={{ opacity: 0, y: 20 }}
-                                            animate={isInView ? { opacity: 1, y: 0 } : {}}
-                                            transition={{ duration: 0.5, delay: 0.4 + i * 0.1 + j * 0.1 }}
-                                            className="p-3 md:p-4 rounded-xl md:rounded-2xl bg-gradient-to-br from-[#FF6105]/5 to-white border border-[#FF6105]/10"
-                                        >
-                                            <div className="flex items-center gap-1.5 md:gap-2 mb-1.5 md:mb-2">
-                                                <metric.icon size={16} className="text-[#FF6105] md:w-5 md:h-5 shrink-0" />
-                                                <p className="text-xl md:text-2xl lg:text-3xl font-bold text-[#FF6105] leading-none">
-                                                    {metric.value}
-                                                </p>
-                                            </div>
-                                            <p className="text-[10px] md:text-xs text-black/50 uppercase tracking-wider mt-0.5 md:mt-1">
-                                                {metric.label}
-                                            </p>
-                                        </motion.div>
-                                    ))}
-                                </div>
-                            </div>
-                        </motion.div>
-                    ))}
+                <div className="mt-10 md:mt-14 flex justify-center">
+                    <Link
+                        href="/case-studies/"
+                        className="inline-flex items-center justify-center gap-2 bg-black text-white px-8 py-4 rounded-full font-bold uppercase tracking-wider text-xs hover:bg-[#FF6105] transition-colors duration-300"
+                    >
+                        View All Case Studies
+                        <svg viewBox="0 0 24 24" aria-hidden="true" className="w-4 h-4 fill-none stroke-current" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
+                            <path d="M5 12h14m-6-6 6 6-6 6" />
+                        </svg>
+                    </Link>
                 </div>
             </div>
         </section>

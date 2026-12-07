@@ -39,8 +39,8 @@ export interface CaseStudyTestimonial {
     quote: string;
     name: string;
     role?: string;
-    /** Rich text, e.g. "Source: Trustpilot review, 29 May 2026: [link](url)". */
-    source?: string;
+    /** Client photo under /public, shown in place of the initials when present. */
+    photo?: string;
 }
 
 export interface CaseStudy {
@@ -185,7 +185,6 @@ export const caseStudies: CaseStudy[] = [
                 "EEGNITE has been working as not just as an agency but a true partner. They helped us in Keywords research, AI optimisation and website content creation. Which improved our SEO ranking significantly. It is now showing in first page for search queries such as \"Link in Bio India\". ==The website revamp was smooth with them== and a lot has been improved since they got onboarded. The best part, it was not us who were chasing them for improvements to website. They took ownership and were proactively pointing out the things that can improve Setav website and overall product.",
             name: "Tarun Goyal",
             role: "Founder, Setav",
-            source: "Source: Trustpilot review, 8 July 2026: [https://www.trustpilot.com/reviews/6a4de3c846951adef4750657](https://www.trustpilot.com/reviews/6a4de3c846951adef4750657)",
         },
     },
 
@@ -362,8 +361,8 @@ export const caseStudies: CaseStudy[] = [
         testimonial: {
             quote: "Always on time, very efficient, customer oriented and with lots of creativity. ==Working together has been my pleasure!==",
             name: "Dario Vettese",
+            photo: "/images/team/Dario.jpg.jpeg",
             role: "Managing Director, bluefrog pharma GmbH / PetYu",
-            source: "Source: EEGNITE testimonials page: [https://www.eegnite.com/testimonials/](https://www.eegnite.com/testimonials/) (an independent third-party listing for this review was not found)",
         },
     },
 
@@ -577,7 +576,6 @@ export const caseStudies: CaseStudy[] = [
                 "Anish and his team go out of their way to ensure the project is on track, they flag issues early, and are eager to solve issues or provide help that doesn't come under their scope of work. ==SEO expertise is at par with the best==, and would definitely recommend their SEO services.",
             name: "Rushil Jain",
             role: "SRC Farms",
-            source: "Source: Trustpilot review, 29 May 2026: [https://www.trustpilot.com/reviews/6a19478612344fe116e9392d](https://www.trustpilot.com/reviews/6a19478612344fe116e9392d)",
         },
     },
 
@@ -659,6 +657,7 @@ export const caseStudies: CaseStudy[] = [
             quote:
                 "Working with Anish on one of my projects has genuinely been one of the better vendor decisions I've made for our project. They handled SEO and content creation for us, covering everything from keyword-optimized product listings to broader content strategy. ==The quality of output is consistently high== and clearly written with the end customer in mind. If you're building an online store and need someone who takes content seriously, EEGNITE team is worth your time.",
             name: "Himanshu Singh",
+            photo: "/images/team/Himanshu.jpg.jpeg",
             role: "Founder, Eshaarya",
         },
     },
@@ -743,6 +742,7 @@ export const caseStudies: CaseStudy[] = [
             quote:
                 "Working with Anish and his team has been a great experience. They are highly professional and knowledgeable in SEO. They understood Deepmark's positioning and delivered a clear, effective strategy. ==Our online presence has improved significantly==, and our rankings are now much stronger. Highly recommended for any business looking for real SEO results.",
             name: "Hafedh Bucheery",
+            photo: "/images/team/Hafedh.jpg.jpeg",
             role: "Founder, Deepmark Branding Agency",
         },
     },

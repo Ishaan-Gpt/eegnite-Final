@@ -138,18 +138,17 @@ export default function CaseStudyPageContent({ study }: { study: CaseStudy }) {
                     </blockquote>
                     <div className="eg-author">
                         <span className="eg-avatar" aria-hidden="true">
-                            {initials(testimonial.name)}
+                            {testimonial.photo ? (
+                                <img src={testimonial.photo} alt="" width={42} height={42} loading="lazy" decoding="async" />
+                            ) : (
+                                initials(testimonial.name)
+                            )}
                         </span>
                         <div>
                             <strong>{testimonial.name}</strong>
                             {testimonial.role && <small>{testimonial.role}</small>}
                         </div>
                     </div>
-                    {testimonial.source && (
-                        <p className="eg-source">
-                            <RichText text={testimonial.source} />
-                        </p>
-                    )}
                 </>
             ),
         });

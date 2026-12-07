@@ -1,4 +1,4 @@
-// Propzar · static site generator. Run: node tools/build.mjs
+// ABC · static site generator. Run: node tools/build.mjs
 // Builds every page from tools/site-data.mjs so content lives in one place.
 import { writeFileSync, mkdirSync, existsSync, readFileSync } from 'node:fs';
 import { SITE, LOCATIONS, TYPES, SEGMENTS, PROJECTS, FAQ, SERVICES } from './site-data.mjs';
@@ -20,7 +20,7 @@ const year = new Date().getFullYear();
 // ── head ──
 function head({ b, title, desc, canonical, robots = 'index, follow, max-image-preview:large', image, ld = [], intro = false }) {
   const gate = `(function(){var d=document.documentElement;d.classList.add('js');var fr=false;try{fr=window.self!==window.top}catch(e){fr=true}if(fr){d.classList.add('framed');d.dataset.intro='none';setTimeout(function(){if(!d.classList.contains('motion-ok'))d.classList.add('motion-fallback')},3000);return}try{var q=location.search.indexOf('shot=')>-1;var r=matchMedia('(prefers-reduced-motion: reduce)').matches;var pt=sessionStorage.getItem('pz-pt-label');d.dataset.intro=(${intro ? 'q||r||pt' : 'true'})?'none':(sessionStorage.getItem('pz-intro')?'short':'long');if(pt&&!r)d.classList.add('pt-arriving')}catch(e){d.dataset.intro='none'}setTimeout(function(){if(!d.classList.contains('motion-ok'))d.classList.add('motion-fallback')},6000)})();`;
-  const org = { '@type': 'RealEstateAgent', '@id': SITE.url + '#agent', name: SITE.name, url: SITE.url, telephone: '+91-98129-41928', email: SITE.email, image: SITE.url + 'assets/img/og.png',
+  const org = { '@type': 'RealEstateAgent', '@id': SITE.url + '#agent', name: SITE.name, url: SITE.url, telephone: '+91-00000-00000', email: SITE.email, image: SITE.url + 'assets/img/og.png',
     address: { '@type': 'PostalAddress', addressLocality: 'Gurugram', addressRegion: 'Haryana', addressCountry: 'IN' }, areaServed: ['Gurugram', 'Sohna', 'Dwarka Expressway', 'New Gurgaon'] };
   return `<!DOCTYPE html>
 <html lang="en-IN">
@@ -56,20 +56,20 @@ ${canonical ? `<meta property="og:url" content="${canonical}">` : ''}
 // ── chrome ──
 const brand = b => `<a class="brand" href="${b}index.html" data-label="Home" aria-label="${SITE.name}, home">
     <svg class="brand__mark" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5h22v22H5z"/><path d="M13 27v-7h6v7"/><circle cx="27" cy="5" r="3.4" fill="#4a3f7a" stroke="none"/></svg>
-    <span class="brand__word">Propzar<small>Realtors</small></span></a>`;
+    <span class="brand__word">ABC<small>Realtors</small></span></a>`;
 
 function chrome(b, active = '') {
   const resi = SEGMENTS.filter(s => s.id !== 'commercial');
   const gLocs = LOCATIONS.filter(l => l.inMap);
   return `
-<div class="sheet" aria-hidden="true"><span class="sheet__label">Propzar</span><span class="sheet__bead"></span></div>
+<div class="sheet" aria-hidden="true"><span class="sheet__label">ABC</span><span class="sheet__bead"></span></div>
 <div class="topbar">
   <div class="wrap topbar__in">
     <a href="tel:${SITE.tel}">${ic('phone')}${SITE.phone}</a>
     <a href="mailto:${SITE.email}" class="topbar__mail">${ic('mail')}${SITE.email}</a>
     <span class="topbar__sp"></span>
     <span class="topbar__note">Real estate consultants in Gurugram</span>
-    <a href="${wa('Hello Propzar, I would like to know about properties in Gurugram.')}" target="_blank" rel="noopener">${ic('chat')}WhatsApp</a>
+    <a href="${wa('Hello ABC, I would like to know about properties in Gurugram.')}" target="_blank" rel="noopener">${ic('chat')}WhatsApp</a>
   </div>
 </div>
 <header class="hdr">
@@ -101,11 +101,11 @@ function chrome(b, active = '') {
   <a class="mnav__link" href="${b}index.html#enquire" data-label="Home">Contact</a>
   <div class="mnav__foot">
     <a class="btn btn--solid" href="tel:${SITE.tel}">${ic('phone')}Call ${SITE.phone}</a>
-    <a class="btn btn--line" href="${wa('Hello Propzar')}" target="_blank" rel="noopener">${ic('chat')}WhatsApp</a>
+    <a class="btn btn--line" href="${wa('Hello ABC')}" target="_blank" rel="noopener">${ic('chat')}WhatsApp</a>
   </div>
 </nav>
 <div class="float" aria-label="Quick contact">
-  <a class="float__btn float__btn--wa" href="${wa('Hello Propzar, I would like to know about properties in Gurugram.')}" target="_blank" rel="noopener" aria-label="WhatsApp us">${I.chat}</a>
+  <a class="float__btn float__btn--wa" href="${wa('Hello ABC, I would like to know about properties in Gurugram.')}" target="_blank" rel="noopener" aria-label="WhatsApp us">${I.chat}</a>
   <a class="float__btn" href="tel:${SITE.tel}" aria-label="Call us">${I.phone}</a>
 </div>
 <button class="qtab" type="button" data-modal>Drop a query</button>
@@ -147,7 +147,7 @@ function footer(b) {
     <h2 class="display h2" data-reveal>Speak to <em>our experts.</em></h2>
     <div class="cta__btns" data-reveal style="--d:100ms">
       <a class="btn btn--accent" href="tel:${SITE.tel}" data-magnet>${ic('phone')}<span class="roll"><span data-t="Call now">Call now</span></span></a>
-      <a class="btn btn--ghost" href="${wa('Hello Propzar, I would like to speak to an expert.')}" target="_blank" rel="noopener">${ic('chat')}WhatsApp</a>
+      <a class="btn btn--ghost" href="${wa('Hello ABC, I would like to speak to an expert.')}" target="_blank" rel="noopener">${ic('chat')}WhatsApp</a>
     </div>
   </div>
 </section>
@@ -210,11 +210,11 @@ function home() {
   const sohnaN = counts.sohna, affN = affAll.length, readyN = PROJECTS.filter(p => p.status).length, devN = new Set(PROJECTS.map(p => p.dev)).size;
   const ld = [{ '@type': 'WebSite', '@id': SITE.url + '#site', url: SITE.url, name: SITE.name, potentialAction: { '@type': 'SearchAction', target: SITE.url + 'projects.html?q={search_term_string}', 'query-input': 'required name=search_term_string' } },
     { '@type': 'FAQPage', mainEntity: FAQ.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }];
-  const html = head({ b, intro: true, title: 'Propzar Realtors | Property in Gurugram: Flats, Floors, Plots &amp; Affordable Housing', desc: 'Buy flats, builder floors, plots and affordable housing in Gurugram with Propzar Realtors. Projects in Sohna, Dwarka Expressway, New Gurgaon and Golf Course Extension Road, with site visits, legal advice and home loan help.', canonical: SITE.url, ld })
+  const html = head({ b, intro: true, title: 'ABC Realtors | Property in Gurugram: Flats, Floors, Plots &amp; Affordable Housing', desc: 'Buy flats, builder floors, plots and affordable housing in Gurugram with ABC Realtors. Projects in Sohna, Dwarka Expressway, New Gurgaon and Golf Course Extension Road, with site visits, legal advice and home loan help.', canonical: SITE.url, ld })
   + `
 <div class="intro" aria-hidden="true">
   <div class="intro__grid"></div>
-  <span class="intro__corner intro__corner--tl mono">Propzar Realtors</span>
+  <span class="intro__corner intro__corner--tl mono">ABC Realtors</span>
   <span class="intro__corner intro__corner--tr mono">Gurugram, Haryana</span>
   <svg class="intro__svg" viewBox="0 0 400 400" fill="none" stroke="currentColor" stroke-linecap="round">
     <path class="guide" d="M200 10V390M10 200H390" stroke-width=".8" stroke-dasharray="3 6" opacity=".5"/>
@@ -348,7 +348,7 @@ ${chrome(b, 'home')}
         <p class="lede" data-reveal style="--d:100ms">Share a few details and we will call you back with a shortlist. Prefer to talk now? We pick up.</p>
         <div class="enq__direct" data-reveal style="--d:200ms">
           <a href="tel:${SITE.tel}"><span><small class="mono">Call</small>${SITE.phone}</span>${I.phone}</a>
-          <a href="${wa('Hello Propzar')}" target="_blank" rel="noopener"><span><small class="mono">WhatsApp</small>Message us any time</span>${I.chat}</a>
+          <a href="${wa('Hello ABC')}" target="_blank" rel="noopener"><span><small class="mono">WhatsApp</small>Message us any time</span>${I.chat}</a>
           <a href="mailto:${SITE.email}"><span><small class="mono">Email</small>${SITE.email}</span>${I.mail}</a>
         </div>
       </div>
@@ -380,7 +380,7 @@ function methodChapter() {
 
 function projectsPage() {
   const b = '';
-  const html = head({ b, title: 'Projects in Gurugram: Flats, Floors, Plots &amp; Affordable Housing | Propzar Realtors', desc: 'Search every project Propzar Realtors works on in Gurugram: affordable housing, premium and luxury apartments, builder floors, plots and commercial. Filter by location, type and status.', canonical: SITE.url + 'projects.html',
+  const html = head({ b, title: 'Projects in Gurugram: Flats, Floors, Plots &amp; Affordable Housing | ABC Realtors', desc: 'Search every project ABC Realtors works on in Gurugram: affordable housing, premium and luxury apartments, builder floors, plots and commercial. Filter by location, type and status.', canonical: SITE.url + 'projects.html',
     ld: [{ '@type': 'ItemList', itemListElement: PROJECTS.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: SITE.url + 'projects/' + p.slug + '.html', name: p.name })) }] })
   + chrome(b, 'projects') + `
 <main id="main">
@@ -402,7 +402,7 @@ function projectsPage() {
     <p class="count mono" id="count" aria-live="polite">${PROJECTS.length} projects</p>
     <div class="pgrid" id="list">${PROJECTS.map((p, i) => card(p, b, i)).join('')}</div>
     <div class="empty" id="empty">${ic('emptyPlot', 'empty__ic')}<h2 class="display h3">This plot is empty, <em>for now.</em></h2><p>Nothing matches those filters. Inventory changes every month, so tell us what you need.</p>
-      <p class="empty__btns"><button class="btn btn--line" type="button" data-reset>Clear filters</button><a class="btn btn--solid" href="${wa('Hello Propzar, I am looking for a property in Gurugram.')}" target="_blank" rel="noopener">${ic('chat')}Ask on WhatsApp</a></p></div>
+      <p class="empty__btns"><button class="btn btn--line" type="button" data-reset>Clear filters</button><a class="btn btn--solid" href="${wa('Hello ABC, I am looking for a property in Gurugram.')}" target="_blank" rel="noopener">${ic('chat')}Ask on WhatsApp</a></p></div>
     <p class="disclaim">Project names, images and trademarks belong to their respective developers and are shown for reference. Prices, configurations and availability change often; we share current details on request. Always check a project's HRERA registration before booking.</p>
   </section>
 </main>
@@ -424,7 +424,7 @@ function projectPage(p) {
     { '@type': placeType, name: p.name, description: p.desc.join(' '), url, image: SITE.url + photo(p, 0), address: { '@type': 'PostalAddress', addressLocality: p.area === 'delhi' ? 'New Delhi' : 'Gurugram', addressRegion: p.area === 'delhi' ? 'Delhi' : 'Haryana', addressCountry: 'IN', streetAddress: p.sector } }
   ];
   const mapQ = encodeURIComponent(`${p.name}, ${p.sector}, ${p.area === 'delhi' ? 'New Delhi' : 'Gurugram'}`);
-  const html = head({ b, title: `${p.name}, ${esc(where(p))} | ${p.config} | Propzar Realtors`, desc: `${p.name} by ${p.dev} in ${where(p)}: ${p.config}. ${p.desc[0]} Photos, key facts and location. Enquire with Propzar Realtors for price and availability.`.slice(0, 300), canonical: url, image: SITE.url + photo(p, 0), ld })
+  const html = head({ b, title: `${p.name}, ${esc(where(p))} | ${p.config} | ABC Realtors`, desc: `${p.name} by ${p.dev} in ${where(p)}: ${p.config}. ${p.desc[0]} Photos, key facts and location. Enquire with ABC Realtors for price and availability.`.slice(0, 300), canonical: url, image: SITE.url + photo(p, 0), ld })
   + chrome(b) + `
 <main id="main" class="proj">
   <section class="wrap proj__head" data-bg="light">
@@ -480,7 +480,7 @@ function locationPage(l) {
   const list = PROJECTS.filter(p => p.area === l.id);
   const url = SITE.url + 'locations/' + l.id + '.html';
   const others = LOCATIONS.filter(x => x.id !== l.id);
-  const html = head({ b, title: `Property in ${l.name}${l.id === 'delhi' ? '' : ', Gurugram'}: ${list.length} Projects | Propzar Realtors`, desc: `Flats, floors, plots and affordable housing in ${l.long}. ${l.blurb} See ${list.length} projects with photos and key facts.`.slice(0, 300), canonical: url, image: SITE.url + 'assets/photos/' + l.img + '.webp',
+  const html = head({ b, title: `Property in ${l.name}${l.id === 'delhi' ? '' : ', Gurugram'}: ${list.length} Projects | ABC Realtors`, desc: `Flats, floors, plots and affordable housing in ${l.long}. ${l.blurb} See ${list.length} projects with photos and key facts.`.slice(0, 300), canonical: url, image: SITE.url + 'assets/photos/' + l.img + '.webp',
     ld: [{ '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: SITE.url }, { '@type': 'ListItem', position: 2, name: 'Locations', item: SITE.url + 'projects.html' }, { '@type': 'ListItem', position: 3, name: l.long, item: url }] }] })
   + chrome(b) + `
 <main id="main">
@@ -496,7 +496,7 @@ function locationPage(l) {
   </section>
   <section class="sec" data-bg="light">
     <div class="wrap">
-      ${list.length ? `<div class="pgrid">${list.map((p, i) => card(p, b, i)).join('')}</div>` : `<div class="empty is-on">${ic('emptyPlot', 'empty__ic')}<h2 class="display h3">Nothing pinned here <em>yet.</em></h2><p>Projects on ${l.long} change month to month. Call us and we will tell you what is open right now.</p><p class="empty__btns"><a class="btn btn--solid" href="tel:${SITE.tel}">${ic('phone')}${SITE.phone}</a><a class="btn btn--line" href="${wa(`Hello Propzar, what is available on ${l.long}?`)}" target="_blank" rel="noopener">${ic('chat')}Ask on WhatsApp</a></p></div>`}
+      ${list.length ? `<div class="pgrid">${list.map((p, i) => card(p, b, i)).join('')}</div>` : `<div class="empty is-on">${ic('emptyPlot', 'empty__ic')}<h2 class="display h3">Nothing pinned here <em>yet.</em></h2><p>Projects on ${l.long} change month to month. Call us and we will tell you what is open right now.</p><p class="empty__btns"><a class="btn btn--solid" href="tel:${SITE.tel}">${ic('phone')}${SITE.phone}</a><a class="btn btn--line" href="${wa(`Hello ABC, what is available on ${l.long}?`)}" target="_blank" rel="noopener">${ic('chat')}Ask on WhatsApp</a></p></div>`}
       <div class="otherlocs"><h2 class="display h3">Other <em>locations</em></h2><div class="otherlocs__row">${others.map(o => `<a href="${o.id}.html" data-label="${o.name}">${o.long}${ic('arrowUR')}</a>`).join('')}</div></div>
     </div>
   </section>
@@ -508,7 +508,7 @@ ${scripts(b)}`;
 
 function notFound() {
   const b = '/';
-  const html = head({ b, title: 'Page not found | Propzar Realtors', desc: 'This page is not on our sheet. Find flats, floors and plots in Gurugram with Propzar Realtors.', robots: 'noindex' })
+  const html = head({ b, title: 'Page not found | ABC Realtors', desc: 'This page is not on our sheet. Find flats, floors and plots in Gurugram with ABC Realtors.', robots: 'noindex' })
     .replace(/href="\/assets/g, 'href="assets') + chrome('') + `
 <main id="main" class="lost" data-bg="light">
   <div>

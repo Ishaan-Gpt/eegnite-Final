@@ -1,4 +1,4 @@
-/* Propzar · shared layer: intro, smooth scroll, reveals, header + dropdowns, menu, enquiry modal, WhatsApp forms, page transitions. */
+/* ABC · shared layer: intro, smooth scroll, reveals, header + dropdowns, menu, enquiry modal, WhatsApp forms, page transitions. */
 (function () {
   'use strict';
   var d = document.documentElement;
@@ -233,7 +233,7 @@
       if (!okName || !okPhone) { form.classList.remove('shake'); void form.offsetWidth; form.classList.add('shake'); (okName ? el('phone') : el('name')).focus(); return; }
       var project = (el('project') && el('project').value) || form.dataset.project || '';
       var s = el('seg') && PZ.seg(el('seg').value), a = el('area') && PZ.loc(el('area').value);
-      var msg = 'Hello Propzar, I am ' + name + ' (' + phoneV + ').' + (project ? ' I would like details for ' + project + '.' : (form.closest('.modal') ? ' I would like to book a site visit.' : '')) +
+      var msg = 'Hello ABC, I am ' + name + ' (' + phoneV + ').' + (project ? ' I would like details for ' + project + '.' : (form.closest('.modal') ? ' I would like to book a site visit.' : '')) +
         (s ? ' Looking for: ' + s.name + '.' : '') + (a ? ' Area: ' + a.long + '.' : '') + (el('budget') && el('budget').value ? ' Budget: ' + el('budget').value + '.' : '') +
         (el('msg') && el('msg').value.trim() && el('msg').value.trim() !== 'I am interested in ' + project + '.' ? ' ' + el('msg').value.trim() : '');
       var btn = form.querySelector('button[type="submit"]');
@@ -278,7 +278,7 @@
     if (!/\.html$|\/$/.test(url.pathname)) return;
     e.preventDefault();
     closeMenu();
-    var label = a.dataset.label || 'Propzar';
+    var label = a.dataset.label || 'ABC';
     sheet.querySelector('.sheet__label').textContent = label;
     try { sessionStorage.setItem('pz-pt-label', label); sessionStorage.setItem('pz-intro', '1'); } catch (er) { /* ignore */ }
     gsap.fromTo(sheet, { yPercent: 101, borderRadius: '50% 50% 0 0 / 18vh 18vh 0 0' }, { yPercent: 0, borderRadius: '0', duration: .5, ease: 'expo.inOut',

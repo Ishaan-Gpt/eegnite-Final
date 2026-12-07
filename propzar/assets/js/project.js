@@ -1,4 +1,4 @@
-/* Propzar · project page: photo gallery */
+/* ABC · project page: photo gallery */
 (function () {
   'use strict';
   var $ = function (s, r) { return (r || document).querySelector(s); };

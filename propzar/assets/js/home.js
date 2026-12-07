@@ -1,4 +1,4 @@
-/* Propzar · home: hero slider + search, featured carousel, neighbourhood tabs, affordable filter, method chapter */
+/* ABC · home: hero slider + search, featured carousel, neighbourhood tabs, affordable filter, method chapter */
 (function () {
   'use strict';
   var $ = function (s, r) { return (r || document).querySelector(s); };

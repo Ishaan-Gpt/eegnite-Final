@@ -1,13 +1,13 @@
-// Propzar · all site content. Project facts are taken from the client's existing project pages (brightlandbase.com);
+// ABC · all site content. Project facts are taken from the client's existing project pages (abc-realtors.com);
 // nothing here is invented. Prices are not published, so every listing says "Price on request".
 
 export const SITE = {
-  name: 'Propzar Realtors',
-  url: 'https://www.propzar.com/',
-  phone: '+91 98129 41928',
-  tel: '+919812941928',
-  wa: '919812941928',
-  email: 'info@brightlandbase.com',
+  name: 'ABC Realtors',
+  url: 'https://eegnite.in/references/realEstate/',
+  phone: '+91 00000 00000',
+  tel: '+910000000000',
+  wa: '910000000000',
+  email: 'info@abc-realtors.example',
   city: 'Gurugram, Haryana'
 };
 
@@ -131,7 +131,7 @@ export const PROJECTS = [
 ];
 
 export const FAQ = [
-  ['What does Propzar Realtors do?', 'We are real estate consultants in Gurugram. We shortlist projects that fit your budget and needs, arrange site visits, help with legal checks and home loans, and support you after the purchase.'],
+  ['What does ABC Realtors do?', 'We are real estate consultants in Gurugram. We shortlist projects that fit your budget and needs, arrange site visits, help with legal checks and home loans, and support you after the purchase.'],
   ['What is affordable housing in Haryana?', 'Group housing built under the Haryana Affordable Housing Policy 2013. Apartments are sold at a rate fixed by the government per square foot of carpet area, allotted through a public draw, and paid for in instalments.'],
   ['What is Deen Dayal Jan Awas Yojana (DDJAY)?', 'A Haryana scheme from 2016 that allows affordable plotted colonies, typically offering residential plots and independent floors at lower prices than conventional townships.'],
   ['Which areas do you cover?', 'Gurugram\'s main corridors: Sohna, Sohna Road, Dwarka Expressway, New Gurgaon, Golf Course Road, Golf Course Extension Road, SPR and Pataudi Road, plus select commercial projects in New Delhi.'],

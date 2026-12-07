@@ -1,4 +1,4 @@
-/* Propzar · projects finder: keyword, type, location, status; state kept in the URL */
+/* ABC · projects finder: keyword, type, location, status; state kept in the URL */
 (function () {
   'use strict';
   var $ = function (s, r) { return (r || document).querySelector(s); };

@@ -184,6 +184,7 @@ export const caseStudies: CaseStudy[] = [
             quote:
                 "EEGNITE has been working as not just as an agency but a true partner. They helped us in Keywords research, AI optimisation and website content creation. Which improved our SEO ranking significantly. It is now showing in first page for search queries such as \"Link in Bio India\". ==The website revamp was smooth with them== and a lot has been improved since they got onboarded. The best part, it was not us who were chasing them for improvements to website. They took ownership and were proactively pointing out the things that can improve Setav website and overall product.",
             name: "Tarun Goyal",
+            photo: "/images/team/tarun-goyal.webp",
             role: "Founder, Setav",
         },
     },

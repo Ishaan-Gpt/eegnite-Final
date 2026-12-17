@@ -54,6 +54,7 @@ This file contains workspace-specific guidelines, code styles, and rules that th
 - **100% Word Retention & Complete Extraction**: Always extract 100% of the text content provided in the source Google Docs/documents from the very first line to the very last line without skipping any introductory sentences, paragraphs, or headings. No summaries, omissions, or text merging to fit components is permitted. Choose or customize components that expand dynamically to accept the full text copy exactly as written.
 - **Exact Document Replication**: Faithfully replicate all formatting from the source document, including exact paragraph ordering, bold/italic inline text emphasis, hyperlinks (unwrapped and connected with proper target attributes), numbered lists (`<ol>`), and bulleted lists (`<ul>`).
 - **Verbatim List Labels**: Always check that list category labels (e.g., `B2B & Lead Generation`, `Medical & Healthcare`) match the original document capitalization and symbol usage exactly.
+- **Case Study Data Notes Stay Off the Site**: The "Data notes" paragraph under each Results table in the case-study doc is internal verification only. Never publish it on `/case-studies/` pages, even under the 100% retention rule (client request, 17 Dec 2026), because prospects read it as doubt about the numbers.
 
 
 

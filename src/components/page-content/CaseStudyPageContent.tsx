@@ -113,11 +113,6 @@ export default function CaseStudyPageContent({ study }: { study: CaseStudy }) {
                             </p>
                         </div>
                     )}
-                    <p className="eg-data-note">
-                        <em>
-                            <RichText text={results.dataNote} />
-                        </em>
-                    </p>
                 </>
             ),
         },

@@ -199,12 +199,14 @@ export default function Navbar({ basePath: propBasePath }: NavbarProps = {}) {
         ? [
             { name: 'Services', href: '/services' },
             { name: 'Industries', href: '/industries' },
+            { name: 'Success Stories', href: '/case-studies' },
             { name: 'Testimonials', href: `${basePath}/#testimonials` },
             { name: 'Contact', href: `${basePath}/#contact` }
           ]
         : [
             { name: 'Services', href: '/services' },
             { name: 'Industries', href: '/industries' },
+            { name: 'Success Stories', href: '/case-studies' },
             { name: 'Testimonials', href: '/testimonials' },
             { name: 'Contact', href: '/#contact' }
           ];
@@ -259,7 +261,7 @@ export default function Navbar({ basePath: propBasePath }: NavbarProps = {}) {
                                 key={link.name}
                                 href={link.href}
                                 onClick={(e) => handleHashClick(e, link.href)}
-                                className={`nav-item px-3 py-2 text-[12px] font-semibold uppercase tracking-wider hover:text-[#FF6105] transition-colors duration-300 ${scrolled ? 'text-black/50' : 'text-black/70'
+                                className={`nav-item whitespace-nowrap px-3 py-2 text-[12px] font-semibold uppercase tracking-wider hover:text-[#FF6105] transition-colors duration-300 ${scrolled ? 'text-black/50' : 'text-black/70'
                                     }`}
                             >
                                 {link.name}

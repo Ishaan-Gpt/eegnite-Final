@@ -2,7 +2,8 @@
 //
 // Copy source: Google Doc "EEGNITE- Case Study" (Drive id 1UVLDPv4dHnLDpl9iIUQzDBgFXUl0sZ5iIL4JFnmkMJ8).
 // Every heading, paragraph, list item, table cell, note and testimonial below is verbatim from that doc
-// (AGENTS.md: 100% word retention). Only these are written for the layout, from figures already in each
+// (AGENTS.md: 100% word retention), except the "Data notes" under each Results table: they were for
+// internal checking and are left off the site on purpose (client request, 17 Dec 2026). Only these are written for the layout, from figures already in each
 // study or visible in its screenshots: eyebrow, meta row, stat cards, comparison note, slide captions and
 // alt text, page meta for the six studies the doc gives none for, and which phrases are highlighted.
 //
@@ -68,7 +69,6 @@ export interface CaseStudy {
         rows: CaseStudyTableRow[];
         paragraphs: string[];
         aiNote?: string;
-        dataNote: string;
     };
     /** null when the doc says "No testimonials yet": the section is hidden. */
     testimonial: CaseStudyTestimonial | null;
@@ -177,8 +177,6 @@ export const caseStudies: CaseStudy[] = [
             paragraphs: [
                 "==\"Link in bio India\" now sits at position 4.2== and brought 16 clicks from 438 impressions, while \"topmate alternatives\" and \"astrotalk alternative\" both rank in the top five. Google's generative AI features showed Setav pages **3.65k times** and sent **92 clicks** between May and November. Organic visitors are also among the most engaged on the site, with a 60% engagement rate. App acquisitions rose fastest from August, when the Meta campaign and the SEO work were both running, so that growth reflects the combined programme rather than SEO alone.",
             ],
-            dataNote:
-                "Data notes: Search Console compares 1 May to 30 Nov 2026 with 1 Oct 2025 to 30 Apr 2026. GA4 tracking on setav.ai began in August 2026, so GA4 figures compare Oct–Nov with Aug–Sep 2026. The generative AI features report has no data before May 2026, so no growth figure is given for it. Meta Ads Manager data was not available for this case study.",
         },
         testimonial: {
             quote:
@@ -286,8 +284,6 @@ export const caseStudies: CaseStudy[] = [
             ],
             aiNote:
                 "**AEO and GEO:** CHESSBAZAAR pages appeared ==89.3k times== in Google's generative AI features in October and November, up 94% on August and September, and those placements sent **1.06k clicks**, up 27%.",
-            dataNote:
-                "Data notes: Search Console and GA4 compare 1 Oct to 30 Nov 2026 with 1 Aug to 30 Sep 2026. Non-branded figures exclude queries containing \"baz\" (chessbazaar, chess bazaar, chess bazar and similar). Revenue is reported as percentage change only. Shopify store totals are not used because they combine organic and Google Ads orders.",
         },
         testimonial: null,
     },
@@ -356,8 +352,6 @@ export const caseStudies: CaseStudy[] = [
             paragraphs: [
                 "==Symptom content now does the heavy lifting.== \"Hund hat harten bauch\" earned 621 impressions at position **8.5**, \"katze durchfall nach antibiotika\" reached position **6.3** with 7 clicks, and \"hund humpelt plötzlich ohne schmerzen\" now ranks at position **6.8**, matching the limping guide we rewrote. \"Was dürfen katzen trinken außer wasser\" climbed from position **21 to 5**. Average CTR is lower than last year because PetYu now appears for many more informational searches, which brings far more impressions per click.",
             ],
-            dataNote:
-                "Data notes: Search Console compares 1 Sep to 30 Nov 2026 with 1 Sep to 30 Nov 2025, as the exact engagement start month was not confirmed. Non-branded figures exclude queries containing \"pet\". GA4 is not used because total sessions across every channel fell 88% year on year, which points to a tracking or consent change rather than real traffic. Shopify sales are not reported because order volume is too low for meaningful percentages.",
         },
         testimonial: {
             quote: "Always on time, very efficient, customer oriented and with lots of creativity. ==Working together has been my pleasure!==",
@@ -447,8 +441,6 @@ export const caseStudies: CaseStudy[] = [
             ],
             aiNote:
                 "**AEO and GEO:** Google's generative AI features showed P&S Co. pages ==24k times== and sent **228 clicks** between mid-May and October 2026, and GA4 recorded **180 sessions from AI assistants**, a channel that sent no traffic in the previous seven months.",
-            dataNote:
-                "Data notes: Non-branded figures use Search Console's own branded-query classification, which covers this property from March 2026, so the comparison is October against March (the month before work began). It still counts some misspelled brand searches as non-branded. Shopify search referrals compare 1 Aug to 31 Oct 2026 with the same period of 2025. GA4 compares 1 Apr to 31 Oct 2026 with 1 Sep 2025 to 31 Mar 2026. Sales and revenue are shown as percentages only.",
         },
         testimonial: null,
     },
@@ -569,8 +561,6 @@ export const caseStudies: CaseStudy[] = [
             ],
             aiNote:
                 "**AEO and GEO:** Google's generative AI features showed SRC Farms pages ==10k times== and sent **233 clicks** between mid-May and mid-September. In SE Ranking's AI Overview tracker, SRC Farms went from **0% to 18%** of tracked AI Overviews linking to its site between 1 July and 1 December 2026, and 9% now link to it in the top three sources. GA4 also recorded 55 sessions from AI assistants with a 93% engagement rate. Over the same period AI Overviews began appearing for far more of the tracked prompts (33% to 92%), and SRC Farms is named without a link in fewer of them, so linked citations are the measure to keep building.",
-            dataNote:
-                "Data notes: Search Console compares 16 Mar to 15 Sep 2026 with 16 Sep 2025 to 15 Mar 2026. SE Ranking compares tracked positions on 16 Mar and 15 Sep 2026 for 83 keywords in Kolkata. GA4 and e-commerce event tracking were not fully in place before March 2026, so GA4 figures cover the campaign period only. The generative AI features report has no data before mid-May 2026.",
         },
         testimonial: {
             quote:
@@ -652,8 +642,6 @@ export const caseStudies: CaseStudy[] = [
             paragraphs: [
                 "==Recipient searches moved the most.== \"Personalized gift for sister\" climbed from position **87.3 to 25.7**, \"daughter personalized gifts\" from **67.8 to 31.7** and \"customize gift for sister\" from **81.7 to 29.2**. \"Sister gifts personalized\" brought 152 clicks, \"personalized best mom ever vase\" brought 145 and \"personalized gifts under $20\" brought 34. Search visitors were also the most engaged on the site: GA4 recorded **678 organic sessions** with a 75% engagement rate and 1 minute 32 seconds of engagement per session, against a 25% engagement rate and 18 seconds for the site as a whole.",
             ],
-            dataNote:
-                "Data notes: Search Console compares 1 May to 31 Jul 2026 with 1 Feb to 30 Apr 2026. Non-branded figures exclude queries containing \"esha\". GA4 tracking began in late May 2026, so GA4 figures cover May to July only and have no earlier comparison. EEGNITE's engagement ended in July 2026. No Shopify data was available for this store.",
         },
         testimonial: {
             quote:
@@ -737,8 +725,6 @@ export const caseStudies: CaseStudy[] = [
             ],
             aiNote:
                 "**AEO and GEO:** Google's generative AI features showed Deepmark pages ==1.75k times== between mid-May and June 2026, and GA4 recorded **18 sessions from AI assistants**. These are early signals rather than headline results.",
-            dataNote:
-                "Data notes: Search Console and GA4 compare 1 Jan to 30 Jun 2026 with 1 Jul to 31 Dec 2025. Keyword positions are Search Console averages for each period. The generative AI features report has no data before mid-May 2026.",
         },
         testimonial: {
             quote:

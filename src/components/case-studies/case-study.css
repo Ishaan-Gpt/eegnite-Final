@@ -181,7 +181,6 @@
 .eg-cs td.eg-withheld { font-style: italic; color: var(--eg-muted); }
 .eg-cs tr:last-child th, .eg-cs tr:last-child td { border-bottom: 0; }
 .eg-cs .eg-ai-note { border-left: 3px solid var(--eg-orange); background: var(--eg-tint); border-radius: 0 8px 8px 0; padding: 15px 17px; margin: 20px 0; }
-.eg-cs .eg-data-note { font-size: 12px; line-height: 1.75; color: var(--eg-muted); }
 
 /* Testimonial */
 .eg-cs blockquote { margin: 0; padding: 0; font-size: 16px; line-height: 1.85; color: var(--eg-ink); }
